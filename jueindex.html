@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Floating Animation</title>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            margin: 0;
+            overflow: hidden; /* စာသားတွေ screen အပြင်ထွက်ရင် scroll bar မပေါ်အောင် */
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        .floating-text {
+            position: absolute;
+            white-space: nowrap;
+            font-weight: bold;
+            font-size: 20px;
+            user-select: none;
+            animation: float linear infinite;
+        }
+
+        /* လွင့်ပျံမည့် ပုံစံများ */
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, 150px) rotate(90deg);
+            }
+            50% {
+                transform: translate(-50px, 300px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-150px, 150px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        const names = [
+            { text: "✨ ဂျူးစိန် 💎", color: "#00d2ff" },
+            { text: "🌸 အိဝါမ 🎀", color: "#ff00ea" }
+        ];
+
+        function createFloatingText(nameObj) {
+            const el = document.createElement('div');
+            el.className = 'floating-text';
+            el.innerText = nameObj.text;
+            el.style.color = nameObj.color;
+            el.style.textShadow = `0 0 10px ${nameObj.color}`;
+
+            // စတင်မည့် နေရာကို Random သတ်မှတ်ခြင်း
+            const startX = Math.random() * window.innerWidth;
+            const startY = Math.random() * window.innerHeight;
+            el.style.left = startX + 'px';
+            el.style.top = startY + 'px';
+
+            // Animation ကြာချိန်နဲ့ ပုံစံကို Random လုပ်ခြင်း
+            const duration = 5 + Math.random() * 15; // ၅ စက္ကန့်ကနေ ၂၀ စက္ကန့်ကြား
+            el.style.animationDuration = duration + 's';
+            el.style.animationDelay = -(Math.random() * 10) + 's'; // စကတည်းက နေရာအနှံ့ဖြစ်နေအောင်
+
+            document.body.appendChild(el);
+        }
+
+        // ဂျူးစိန် ၃၀ ထည့်မယ်
+        for (let i = 0; i < 30; i++) {
+            createFloatingText(names[0]);
+        }
+
+        // အိဝါမ ၃၀ ထည့်မယ်
+        for (let i = 0; i < 30; i++) {
+            createFloatingText(names[1]);
+        }
+    </script>
+</body>
+</html>
